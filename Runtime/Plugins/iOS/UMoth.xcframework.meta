@@ -53,7 +53,7 @@ PluginImporter:
       enabled: 1
       settings:
         AddToEmbeddedBinaries: true
-        CPU: AnyCPU
+        CPU: ARM64, ARM64Simulator, X64
         CompileFlags: 
         FrameworkDependencies: Foundation;UIKit;AuthenticationServices;
         XcodeProjectType: All
