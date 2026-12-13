@@ -4,3 +4,7 @@ framework module UMoth {
 
   module * { export * }
 }
+
+module UMoth.Swift {
+  header "UMoth-Swift.h"
+}

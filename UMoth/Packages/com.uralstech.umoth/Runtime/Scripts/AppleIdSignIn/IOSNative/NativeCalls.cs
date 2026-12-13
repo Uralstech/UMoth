@@ -81,5 +81,14 @@ namespace Uralstech.UMoth.AppleIdSignIn.Native
             OnSignedInCallback onSignedInCallback,
             OnSignInFailedCallback onSignInFailedCallback
         );
+        
+#if !UNITY_EDITOR
+        [DllImport("__Internal")]
+        private static extern void UMothBridge_RegisterUnityBridge();
+
+        [UnityEngine.Scripting.Preserve]
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void RegisterUnityBridge() => UMothBridge_RegisterUnityBridge();
+#endif
     }
 }
