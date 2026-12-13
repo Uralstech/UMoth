@@ -23,21 +23,20 @@ internal let logger: Logger = {
     } ?? Logger()
 }()
 
-internal func getUnityBaseClass() -> NSObject.Type? {
-    let bundlePath = Bundle.main.bundlePath.appending("/Frameworks/UnityFramework.framework")
-    guard let bundle = Bundle(path: bundlePath) else {
-        return nil
-    }
+@objc public final class UMothUnityBridge : NSObject {
     
-    return (bundle.principalClass as! NSObject.Type)
+    public static var rootViewControllerProvider: (() -> UIViewController?)?
+    
+    @objc public static func setRootViewControllerProvider(_ provider: @escaping () -> UIViewController?) {
+        rootViewControllerProvider = provider
+    }
 }
 
 internal func getUnityRootViewController() -> UIViewController? {
-    guard let unityBaseClass = getUnityBaseClass() else {
-        return nil
+    if let viewController = UMothUnityBridge.rootViewControllerProvider?() as? UIViewController {
+        return viewController
     }
     
-    let instance = unityBaseClass.value(forKey: "getInstance") as! NSObject
-    let appController = instance.value(forKey: "appController") as! NSObject
-    return (appController.value(forKey: "rootViewController") as! UIViewController)
+    logger.error("Could not get root view controller from Unity bridge!")
+    return nil
 }

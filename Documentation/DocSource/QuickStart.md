@@ -12,7 +12,10 @@ the [*changelogs*](https://github.com/Uralstech/UMoth/releases) for information 
 
 ## Gradle Template Setup
 
-Since this package aims to use the latest stable version of core KTX, your app's launcher must be compiled against API level 37 or higher:
+> [!NOTE] 
+> If you're on Unity 6.7+, you can set the "Compile API Level" setting in Player Settings -> Other Settings -> Identification to Android 17 or higher and skip this step.
+
+Since this package aims to use the latest stable version of core KTX, your app must be compiled against API level 37 or higher:
 
 - Under Player -> Publishing Settings, check "Custom Main Gradle Template" and "Custom Launcher Gradle Template" if they are unchecked.
 - Open the `launcherTemplate.gradle` file created in Assets -> Plugins -> Android, and change this line:

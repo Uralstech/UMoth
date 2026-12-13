@@ -11,11 +11,13 @@ Google and AppleID authentication for mobile.
 
 ## Installation
 
-This package was made for Unity 6.0 and above. Built and tested in Unity 6.6.
+This package was made for Unity 6.0 and above. Built and tested in Unity 6.7.
 
-Since this package contains a native AAR plugin, it depends on the [External Dependency Manager for Unity (EDM4U)](https://github.com/googlesamples/unity-jar-resolver) to resolve native dependencies.
-You may already have EDM4U if you use Google or Firebase SDKs in your Unity project. If you do not, the installation steps are available
-here: [EDM4U - Getting Started](https://github.com/googlesamples/unity-jar-resolver?tab=readme-ov-file#getting-started)
+Since this package contains a native AAR plugin, it depends on *either* [Unity's External Dependency Manager (EDM)](https://docs.unity3d.com/Packages/com.unity.external-dependency-manager@2.2/manual/get-started-with-edm.html)
+or Google's now-archived [External Dependency Manager for Unity (EDM4U)](https://github.com/googlesamples/unity-jar-resolver).
+You may already have one of them installed if you use Google or Firebase SDKs in your Unity project. If not, please
+check their respective pages on how to install them. It's recommended to use Unity's EDM as it is actively maintained
+and is based on EDM4U anyways.
 
 # [OpenUPM](#tab/openupm)
 
