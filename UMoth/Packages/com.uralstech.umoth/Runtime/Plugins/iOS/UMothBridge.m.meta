@@ -55,7 +55,7 @@ PluginImporter:
     iOS:
       enabled: 1
       settings:
-        AddToEmbeddedBinaries: true
+        AddToEmbeddedBinaries: false
         CPU: ARM64, ARM64Simulator, X64
         CompileFlags: 
         FrameworkDependencies: UIKit;
